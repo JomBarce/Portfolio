@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --bg-color: light-dark(#ffffff, #121212);
+  --bg-color: light-dark(#ffffff, #080808);
   --text-color: light-dark(#1a1a1a, #f5f5f5);
   --hover-color: light-dark(rgba(0, 0, 0, 0.1),  rgba(255, 255, 255, 0.1));
   --btnhover-color: light-dark(#777777,  #4b4b4b);
