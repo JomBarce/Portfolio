@@ -25,6 +25,13 @@ export default class AboutView extends ViewBase {
         }, 2000);
     }
 
+    checkIsLight() {
+        const bg = getComputedStyle(document.documentElement)
+            .getPropertyValue('--bg-color')
+            .trim();
+        return bg === '#ffffff' || bg === 'rgb(255, 255, 255)';
+    }
+
     async setAsciiImage() {
         const vertexShader = await fetchText('./src/shaders/ascii.vert');
         const fragmentShader = await fetchText('./src/shaders/ascii.frag');
@@ -71,7 +78,8 @@ export default class AboutView extends ViewBase {
             uRows: { value: rows },
             uAsciiLength: { value: 90 },
             uPalette: { value: paletteRGB },
-            uTime: { value: 0.0 }
+            uTime: { value: 0.0 },
+            uIsLight: { value: this.checkIsLight() ? 1.0 : 0.0 }
         };
 
         const material = new THREE.ShaderMaterial({
@@ -80,7 +88,7 @@ export default class AboutView extends ViewBase {
             uniforms: this.uniforms,
             transparent: true,
             depthTest: true,
-            depthWrite: true,
+            depthWrite: false,
         });
         
         this.instancedMesh = new THREE.InstancedMesh(geometry, material, instances);
@@ -121,7 +129,6 @@ export default class AboutView extends ViewBase {
         canvas.width = length * 64;
         canvas.height = 64;
 
-        ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 40px Menlo';
