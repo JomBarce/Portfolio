@@ -1,3 +1,9 @@
+@property --bg-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
 /* Keyframes */
 @keyframes slideIn {
     from {
@@ -34,34 +40,34 @@
 
 @keyframes border-animate {
     0% {
-        border-top-color: #4b4b4b;
+        border-top-color: var(--btnhover-color);
         border-right-color: transparent;
         border-bottom-color: transparent;
         border-left-color: transparent;
     }
     25% {
-        border-top-color: #4b4b4b;
-        border-right-color: #4b4b4b;
+        border-top-color: var(--btnhover-color);
+        border-right-color: var(--btnhover-color);
         border-bottom-color: transparent;
         border-left-color: transparent;
     }
     50% {
-        border-top-color: #4b4b4b;
-        border-right-color: #4b4b4b;
-        border-bottom-color: #4b4b4b;
+        border-top-color: var(--btnhover-color);
+        border-right-color: var(--btnhover-color);
+        border-bottom-color: var(--btnhover-color);
         border-left-color: transparent;
     }
     75% {
-        border-top-color: #4b4b4b;
-        border-right-color: #4b4b4b;
-        border-bottom-color: #4b4b4b;
-        border-left-color: #4b4b4b;
+        border-top-color: var(--btnhover-color);
+        border-right-color: var(--btnhover-color);
+        border-bottom-color: var(--btnhover-color);
+        border-left-color: var(--btnhover-color);
     }
     100% {
-        border-top-color: #4b4b4b;
-        border-right-color: #4b4b4b;
-        border-bottom-color: #4b4b4b;
-        border-left-color: #4b4b4b;
+        border-top-color: var(--btnhover-color);
+        border-right-color: var(--btnhover-color);
+        border-bottom-color: var(--btnhover-color);
+        border-left-color: var(--btnhover-color);
     }
 }
 
@@ -117,7 +123,7 @@
 
     .experiences {
         text-align: center;
-        color: white;
+        color: var(--text-color);
         margin: 0.63rem;
     }
 

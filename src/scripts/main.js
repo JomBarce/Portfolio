@@ -103,9 +103,9 @@ viewButton.addEventListener('click', () => {
 var consoleSytle = [
   'display: block',
   'padding: 20px',
-  'background: black',
+  'background: var(--bg-color)',
   'font-size: 20px',
-  'color: white'
+  'color: var(--text-color)'
 ].join(";");
 
 console.log(
