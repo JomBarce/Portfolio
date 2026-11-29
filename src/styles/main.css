@@ -1,9 +1,26 @@
+:root {
+  color-scheme: light dark;
+  --bg-color: light-dark(#ffffff, #121212);
+  --text-color: light-dark(#1a1a1a, #f5f5f5);
+  --hover-color: light-dark(rgba(0, 0, 0, 0.1),  rgba(255, 255, 255, 0.1));
+  --btnhover-color: light-dark(#777777,  #4b4b4b);
+  --img-invert: if(style(--bg-color: #ffffff): 1; else: 0);
+}
+
+:root.light-theme {
+  color-scheme: light;
+}
+
+:root.dark-theme {
+  color-scheme: dark;
+}
+
 /* Tags */
 html, body {
     margin: 0;
     padding: 0;
     font-family: 'Space Mono', monospace;
-    color: white;
+    color: var(--text-color);
     pointer-events: none;
     overflow-x: hidden;
     z-index: 1;
@@ -22,7 +39,7 @@ p {
 }
 
 a {
-    color: white;
+    color: var(--text-color);
     pointer-events: auto;
 }
 
@@ -30,8 +47,8 @@ button {
     min-width: 100px;
     background: none;
     /* background: rgba(0, 0, 0, 1); */
-    border: 2px solid white;
-    color: white;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
     padding: 0.7rem 1rem;
     position: relative;
     cursor: pointer;
@@ -54,7 +71,7 @@ button::before {
 }
 
 button:hover::before {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--hover-color);
     transition: background-color 0.3s;
     animation: border-animate 0.6s linear forwards;
 }
@@ -93,7 +110,7 @@ button:hover::before {
     display: block;
     width: 30px;
     height: 4px;
-    background: white;
+    background: var(--text-color);
     position: absolute;
     top: 50%;
     left: 0;
@@ -107,7 +124,7 @@ button:hover::before {
     position: absolute;
     width: 30px;
     height: 4px;
-    background: white;
+    background: var(--text-color);
     transition: top 0.3s, transform 0.3s, opacity 0.3s;
 }
 
@@ -167,6 +184,7 @@ button:hover::before {
     vertical-align: middle;
     cursor: pointer;
     pointer-events: auto;
+    filter: invert(var(--img-invert));
     transition: transform 0.2s;
 }
 
@@ -262,7 +280,7 @@ button:hover::before {
     width: 100%;
     padding-top: 56.25%;
     overflow: hidden;
-    border: 1px solid white;
+    border: 1px solid var(--text-color);
     border-radius: 5px;
     cursor: pointer;
     transition: transform 0.2s;
@@ -291,7 +309,7 @@ button:hover::before {
 .project-img {
     margin-bottom: 1rem;
     break-inside: avoid;
-    border: 1px solid white;
+    border: 1px solid var(--text-color);
     border-radius: 5px;
     object-fit: cover;
     width: 100%;
@@ -438,7 +456,7 @@ button:hover::before {
 }
 
 .experiences.active {
-    color: white;
+    color: var(--text-color);
     transform: scale(1.1);
 }
 
@@ -451,7 +469,7 @@ button:hover::before {
 }
 
 .experience-container {
-    border: 2px solid white;
+    border: 2px solid var(--text-color);
     border-radius: 20px;
     width: 90%;
     height: 100%;
@@ -464,7 +482,7 @@ button:hover::before {
 }
 
 .experience-details h2{
-    border-bottom: 1px solid white;
+    border-bottom: 1px solid var(--text-color);
     font-size: clamp(1rem, 1.5vw, 1.5rem) !important;
 }
 
@@ -508,7 +526,7 @@ button:hover::before {
 
 .tooltip-wrapper {
     position: relative;
-    color: white;
+    color: var(--text-color);
     cursor: pointer;
 }
 
@@ -516,7 +534,8 @@ button:hover::before {
     position: absolute;
     top: 150%;
     left: 50%;
-    background-color: rgba(43, 42, 42, 1);
+    /* background-color: rgba(43, 42, 42, 1); */
+    background-color: var(--bg-color);
     text-align: center;
     white-space: nowrap;
     padding: 8px;
@@ -548,19 +567,19 @@ button:hover::before {
 .card {
     flex: 25%;
     padding: 1rem;
-    background-color: rgb(20, 20, 20);
-    border: 2px solid white;
+    border: 2px solid var(--text-color);
     border-radius: 5px;
     max-width: 300px;
     text-align: center;
     pointer-events: auto;
     cursor: pointer;
     transition: transform 0.2s;
+    color: var(--text-color);
 }
 
 .card:hover {
     transform: scale(1.1);
-    background-color: black;
+    background-color: var(--hover-color);
 }
 
 .card-img {
@@ -574,6 +593,7 @@ button:hover::before {
 #logo {
     height: 50px;
     pointer-events: auto;
+    filter: invert(var(--img-invert));
     transition: transform 0.2s;
 }
 
@@ -597,7 +617,7 @@ button:hover::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 1);
+    background-color: var(--bg-color);
     z-index: 10;
 }
 
