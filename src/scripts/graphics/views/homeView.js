@@ -37,6 +37,13 @@ export default class HomeView extends ViewBase {
         }, 2000); 
     }
 
+    checkIsLight() {
+        const bg = getComputedStyle(document.documentElement)
+            .getPropertyValue('--bg-color')
+            .trim();
+        return bg === '#ffffff' || bg === 'rgb(255, 255, 255)';
+    }
+
     async setParticlesBackground() {
         const vertexShader = await fetchText('./src/shaders/particle.vert');
         const fragmentShader = await fetchText('./src/shaders/particle.frag');
@@ -74,7 +81,8 @@ export default class HomeView extends ViewBase {
             uColumns: { value: columns },
             uRows: { value: rows },
             uTime: { value: 0.0 },
-            uAnimationType: { value: rangeRandomFloor(0, 7) }
+            uAnimationType: { value: rangeRandomFloor(0, 7) },
+            uIsLight: { value: this.checkIsLight() ? 1.0 : 0.0 }
         };
 
         const material = new THREE.ShaderMaterial({
