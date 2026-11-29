@@ -32,8 +32,17 @@ export default class ViewBase {
         this.renderer.setClearColor(0xffffff, 0);
     }
 
+    checkIsLight() {
+        const bg = getComputedStyle(document.documentElement)
+            .getPropertyValue('--bg-color')
+            .trim();
+        return bg === '#ffffff' || bg === 'rgb(255, 255, 255)';
+    }
+
     setScene() {
-        this.scene = new THREE.Scene();    
+        this.scene = new THREE.Scene();
+        const bgColor = this.checkIsLight() ? 0xffffff : 0x080808;
+        this.scene.background = new THREE.Color(bgColor);
     }
 
     setLight() {

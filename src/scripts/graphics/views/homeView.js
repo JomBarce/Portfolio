@@ -37,13 +37,6 @@ export default class HomeView extends ViewBase {
         }, 2000); 
     }
 
-    checkIsLight() {
-        const bg = getComputedStyle(document.documentElement)
-            .getPropertyValue('--bg-color')
-            .trim();
-        return bg === '#ffffff' || bg === 'rgb(255, 255, 255)';
-    }
-
     async setParticlesBackground() {
         const vertexShader = await fetchText('./src/shaders/particle.vert');
         const fragmentShader = await fetchText('./src/shaders/particle.frag');

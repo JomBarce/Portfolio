@@ -25,13 +25,6 @@ export default class AboutView extends ViewBase {
         }, 2000);
     }
 
-    checkIsLight() {
-        const bg = getComputedStyle(document.documentElement)
-            .getPropertyValue('--bg-color')
-            .trim();
-        return bg === '#ffffff' || bg === 'rgb(255, 255, 255)';
-    }
-
     async setAsciiImage() {
         const vertexShader = await fetchText('./src/shaders/ascii.vert');
         const fragmentShader = await fetchText('./src/shaders/ascii.frag');
