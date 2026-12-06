@@ -63,9 +63,9 @@ export default class WorksView extends ViewBase {
         this._handlers.projectDivs = [];
 
         const worksContainer = document.querySelector('.project-container');
+        const settingsContent = document.getElementById('themeSettings');
         const contentDiv = document.getElementById('pageContent');
-        const hideButton = document.getElementById('hideBtn');
-        const viewButton = document.getElementById('viewBtn');
+        const settingsButton = document.getElementById('settingsBtn');
         const worksData = await fetchJson('./data/works.json');
 
         if (!Array.isArray(worksData) || worksData.length === 0) return;
@@ -81,9 +81,11 @@ export default class WorksView extends ViewBase {
                     this.detailsSection.classList.add('active');
                     CameraManager.moveTo(new THREE.Vector3(0, 300, 0), 2.0, 'power4.out');
                 }
-                hideButton.style.display = 'none';
-                viewButton.style.display = 'none';
-                this.closeButton.style.display = 'block';
+                if (settingsContent.classList.contains('open')) {
+                    settingsContent.classList.remove('open');
+                }
+                settingsButton.classList.add('hide');
+                this.closeButton.classList.remove('hide');
                 this.renderProjectDetails(project.id, worksData);
                 window.scrollTo({ top: 0 });
             };
@@ -98,9 +100,8 @@ export default class WorksView extends ViewBase {
             this.worksSection.style.display = 'block';
             this.detailsSection.classList.remove('active');
             contentDiv.className = 'container';
-            hideButton.style.display = 'block';
-            viewButton.style.display = 'none';
-            this.closeButton.style.display = 'none';
+            settingsButton.classList.remove('hide');
+            this.closeButton.classList.add('hide');
             this.handleResize();
         };
 

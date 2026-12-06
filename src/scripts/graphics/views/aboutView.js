@@ -160,8 +160,8 @@ export default class AboutView extends ViewBase {
 
         const detailsSection = document.getElementById('aboutDetails');
         const contentDiv = document.getElementById('pageContent');
-        const hideButton = document.getElementById('hideBtn');
-        const viewButton = document.getElementById('viewBtn');
+        const settingsContent = document.getElementById('themeSettings');
+        const settingsButton = document.getElementById('settingsBtn');
         const iconsGrid = document.querySelectorAll('.icons-grid');
         const expDetails = document.querySelectorAll('.experience-details');
         const emailTooltip = this.emailButton.querySelector('.tooltip-text');
@@ -195,18 +195,19 @@ export default class AboutView extends ViewBase {
                 contentDiv.className = 'container';
                 CameraManager.moveTo(new THREE.Vector3(0, 0, -2), 2.0, 'power4.out');
             }
-            hideButton.style.display = 'none';
-            viewButton.style.display = 'none';
-            this.closeButton.style.display = 'block';
+            if (settingsContent.classList.contains('open')) {
+                settingsContent.classList.remove('open');
+            }
+            settingsButton.classList.add('hide');
+            this.closeButton.classList.remove('hide');
         };
 
         this._handlers.closeClick = () => {
             this.introSection.style.display = 'flex';
             detailsSection.classList.remove('active');
             contentDiv.className = 'abs-bottom';
-            hideButton.style.display = 'block';
-            viewButton.style.display = 'none';
-            this.closeButton.style.display = 'none';
+            settingsButton.classList.remove('hide');
+            this.closeButton.classList.add('hide');
             this.handleResize();
         };
 

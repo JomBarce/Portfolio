@@ -5,9 +5,11 @@ import AboutView from './graphics/views/aboutView.js';
 import MoreView from './graphics/views/moreView.js';
 
 const canvas = document.getElementById('canvas');
+const settingsButton = document.getElementById('settingsBtn');
 const hideButton = document.getElementById('hideBtn');
 const viewButton = document.getElementById('viewBtn');
 const pageContent = document.getElementById('pageContent');
+const themeSettings = document.getElementById('themeSettings');
 
 let currentView = null;
 let currentPage = 'home';
@@ -18,8 +20,10 @@ switchView('home');
 
 // Switch views
 async function switchView(viewName) {
-  document.getElementById('closeBtn').style.display = 'none';
-
+  document.getElementById('closeBtn').classList.add('hide');
+  
+  settingsButton.classList.remove('hide');
+  
   if (viewButton.style.display !== 'block'){
     hideButton.style.display = 'block';
     viewButton.style.display = 'none';
@@ -84,6 +88,20 @@ function toggleMenuOverlay() {
   overlay.classList.toggle('open');
   hamburger.classList.toggle('open');
   logo.classList.toggle('open');
+}
+
+// Theme settings toggle
+settingsButton.addEventListener('click', () => {
+  settingsButton.classList.toggle('rotate');
+  themeSettings.classList.toggle('open');
+});
+
+document.getElementById('bgEditBtn')?.addEventListener('click', toggleBgEditOverlay);
+
+function toggleBgEditOverlay() {
+  const bgEditOverlay = document.getElementById('bgEditOverlay');
+ 
+  bgEditOverlay.classList.toggle('open');
 }
 
 // View toggle

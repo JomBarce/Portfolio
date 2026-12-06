@@ -33,14 +33,65 @@
 			</nav>
 		</div>
 
+		<div id="bgEditOverlay">
+			<div class="card-container">
+				<div class=card>
+					Vertical Wave
+				</div>
+				<div class=card>
+					Diagonal Wave
+				</div>
+				<div class=card>
+					Ripple
+				</div>
+				<div class=card>
+					Perlin Noise
+				</div>
+				<div class=card>
+					Damped Wave
+				</div>
+				<div class=card>
+					Wave + Perlin Noise
+				</div>
+				<div class=card>
+					Ripple + Perlin Noise
+				</div>
+				<div class=card>
+					Damped Wave + Perlin Noise
+				</div>
+				<div class=card>
+					Random
+				</div>
+			</div>
+		</div>
+
 		<main id="pageContent" class="container">
 			<!-- Dynamic content -->
 		</main>
 
-		<div class="settings">
-			<img id="hideBtn" class="icon" src="./public/portfolio/icons/Hide.svg" alt="Hide" draggable="false">
-			<img id="viewBtn" class="icon" src="./public/portfolio/icons/View.svg" alt="View" draggable="false">
-			<img id="closeBtn" class="icon" src="./public/portfolio/icons/Close.svg" alt="Close" draggable="false">
+		<div class="settings-container">
+			<div id="themeSettings" class="theme-container">
+				<div class="settings">
+					<img id="bgEditBtn" class="icon" src="./public/portfolio/icons/Background.svg" alt="BgEditBtn" draggable="false">
+					<span class="settings-text">Background Type</span>
+				</div>
+				<div class="settings">
+					<img id="hideBtn" class="icon" src="./public/portfolio/icons/Hide.svg" alt="HideBtn" draggable="false">
+					<img id="viewBtn" class="icon" src="./public/portfolio/icons/View.svg" alt="ViewBtn" draggable="false">
+					<span class="settings-text">Hide Background</span>
+				</div>
+				<div class="settings">
+					<img id="colorEditBtn" class="icon" src="./public/portfolio/icons/Color.svg" alt="ColorEditBtn" draggable="false">
+					<span class="settings-text">Background Color</span>
+				</div>
+				<div class="settings">
+					<img id="lightBtn" class="icon" src="./public/portfolio/icons/Hide.svg" alt="LightBtn" draggable="false">
+					<img id="darkBtn" class="icon" src="./public/portfolio/icons/View.svg" alt="DarkBtn" draggable="false" hidden>
+					<span class="settings-text">Light/Dark Mode</span>
+				</div>
+			</div>
+			<img id="settingsBtn" class="icon" src="./public/portfolio/icons/Settings.svg" alt="SettingsBtn" draggable="false">
+			<img id="closeBtn" class="icon hide" src="./public/portfolio/icons/Close.svg" alt="CloseBtn" draggable="false">
 		</div>
 
         <canvas id="canvas"></canvas>
