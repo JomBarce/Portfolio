@@ -73,7 +73,7 @@ button::before {
 button:hover::before {
     background-color: var(--hover-color);
     transition: background-color 0.3s;
-    animation: border-animate 0.6s linear forwards;
+    animation: borderAnimate 0.6s linear forwards;
 }
 
 /* Class */
@@ -168,14 +168,49 @@ button:hover::before {
     gap: 20px;
 }
 
-.settings {
+.settings-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: fixed;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    padding: 1.25rem 3rem;
+    padding: 0.5rem;
+    margin: 1.25rem 0;
     box-sizing: border-box;
     z-index: 9;
+    border: 1px solid white;
+    border-radius: 20px;
+    background: #232323;
+}
+
+.settings {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    color: white;
+}
+
+.settings-text {
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    background-color: rgba(43, 42, 42, 1);
+    text-align: center;
+    white-space: nowrap;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.3s ease;
+}
+
+.settings:hover .settings-text {
+    opacity: 1;
 }
 
 .icon {
@@ -622,6 +657,52 @@ button:hover::before {
 }
 
 #menuOverlay.open {
+    display: none;
+}
+
+#settingsBtn {
+    transition: transform 1s ease;
+}
+
+#settingsBtn.rotate {
+    transform: rotate(180deg);
+}
+
+#themeSettings {
+    display: none;
+    margin: 0 0.5rem 0 0;
+    padding: 0 0.5rem 0 0;
+    border-right: 1px solid white;
+    gap: 0.5rem 1rem;
+}
+
+#themeSettings.open {
+    display: flex;
+    animation: swipeRight 0.5s ease;
+}
+
+#bgEditOverlay {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 1);
+    z-index: 5;
+}
+
+#bgEditOverlay.open {
+    display: flex;
+}
+
+#settingsBtn.hide {
+    display: none;
+}
+
+#closeBtn.hide {
     display: none;
 }
 

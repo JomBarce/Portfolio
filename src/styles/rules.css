@@ -38,7 +38,16 @@
     }
 }
 
-@keyframes border-animate {
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes borderAnimate {
     0% {
         border-top-color: var(--btnhover-color);
         border-right-color: transparent;
@@ -249,7 +258,7 @@
 @media screen and (max-width: 295px), screen and (max-height: 295px) {
     header,
     main,
-    .settings {
+    .settings-container {
         visibility: hidden;
     }
 }
