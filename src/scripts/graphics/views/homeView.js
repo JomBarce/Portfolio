@@ -74,7 +74,7 @@ export default class HomeView extends ViewBase {
             uColumns: { value: columns },
             uRows: { value: rows },
             uTime: { value: 0.0 },
-            uAnimationType: { value: rangeRandomFloor(0, 7) },
+            uAnimationType: { value: rangeRandomFloor(0, 8) },
             uIsLight: { value: this.checkIsLight() ? 1.0 : 0.0 }
         };
 

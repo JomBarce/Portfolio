@@ -115,7 +115,7 @@ void main() {
             break;
         case 4:
             // Damped wave
-            float waveInput = transformed.x * 0.1 - uTime * 2.0;
+            float waveInput = transformed.x * 0.08 - uTime * 2.0;
             float damping = exp(-transformed.x * 0.01);
             float dampedWave = sin(waveInput) * damping;
             transformed.z += dampedWave * 2.0;
@@ -129,6 +129,13 @@ void main() {
             // Combined wave: ripple + noise
             float ripple2 = sin(length(transformed.xy) * 0.1 + uTime) * 3.0;
             transformed.z += ripple2 + noise * 3.0;
+            break;
+        case 7:
+            // Combined wave: damping + noise
+            float waveInput2 = -transformed.y * 0.1 - uTime * 2.0;
+            float damping2 = exp(transformed.y * 0.01);
+            float dampedWave2 = sin(waveInput2) * damping2;
+            transformed.z += dampedWave2 + noise * 2.0;
             break;
     }
 
