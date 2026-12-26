@@ -37,10 +37,20 @@
 			<!-- Dynamic content -->
 		</main>
 
-		<div class="settings">
-			<img id="hideBtn" class="icon" src="./public/portfolio/icons/Hide.svg" alt="Hide" draggable="false">
-			<img id="viewBtn" class="icon" src="./public/portfolio/icons/View.svg" alt="View" draggable="false">
-			<img id="closeBtn" class="icon" src="./public/portfolio/icons/Close.svg" alt="Close" draggable="false">
+		<div id="settings">
+			<div id="themeSettings" class="theme-container">
+				<div class="settings-container">
+					<img id="hideBtn" class="icon" src="./public/portfolio/icons/Hide.svg" alt="HideBtn" draggable="false">
+					<img id="viewBtn" class="icon" src="./public/portfolio/icons/View.svg" alt="ViewBtn" draggable="false">
+					<span class="settings-text">Hide Background</span>
+				</div>
+				<div class="settings-container">
+					<img id="lightBtn" class="icon" src="./public/portfolio/icons/Light.svg" alt="LightBtn" draggable="false">
+					<span class="settings-text">Light/Dark Mode</span>
+				</div>
+			</div>
+			<img id="settingsBtn" class="icon" src="./public/portfolio/icons/Settings.svg" alt="SettingsBtn" draggable="false">
+			<img id="closeBtn" class="icon hide" src="./public/portfolio/icons/Close.svg" alt="CloseBtn" draggable="false">
 		</div>
 
         <canvas id="canvas"></canvas>

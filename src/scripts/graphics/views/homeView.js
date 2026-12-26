@@ -153,6 +153,14 @@ export default class HomeView extends ViewBase {
         }, 1000);
     }
 
+    refreshTheme() {
+        super.refreshTheme();
+        
+        if (this.uniforms && this.uniforms.uIsLight) {
+            this.uniforms.uIsLight.value = this.checkIsLight() ? 1.0 : 0.0;
+        }
+    }
+
     addListeners() {
         super.addListeners();
 

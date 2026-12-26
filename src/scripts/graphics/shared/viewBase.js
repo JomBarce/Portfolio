@@ -45,6 +45,13 @@ export default class ViewBase {
         this.scene.background = new THREE.Color(bgColor);
     }
 
+    refreshTheme() {
+        if (!this.scene) return;
+
+        const bgColor = this.checkIsLight() ? 0xffffff : 0x080808;
+        this.scene.background = new THREE.Color(bgColor);
+    }
+
     setLight() {
         const directional = new THREE.DirectionalLight(0xffffff, 1);
         directional.position.set(50, 50, 50);

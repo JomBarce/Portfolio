@@ -4,6 +4,7 @@
   --text-color: light-dark(#1a1a1a, #f5f5f5);
   --hover-color: light-dark(rgba(0, 0, 0, 0.1),  rgba(255, 255, 255, 0.1));
   --btnhover-color: light-dark(#777777,  #4b4b4b);
+  --highlight-color: light-dark(#979797,  #414141);
   --img-invert: if(style(--bg-color: #ffffff): 1; else: 0);
 }
 
@@ -46,13 +47,13 @@ a {
 button {
     min-width: 100px;
     background: none;
-    /* background: rgba(0, 0, 0, 1); */
     border: 2px solid var(--text-color);
     color: var(--text-color);
     padding: 0.7rem 1rem;
     position: relative;
     cursor: pointer;
     pointer-events: auto;
+    user-select: none;
     min-width: 100px;
     z-index: 1;
     transition: background-color 0.3s;
@@ -92,6 +93,7 @@ button:hover::before {
     left: 0;
     padding: 1.25rem 3rem;
     box-sizing: border-box;
+    user-select: none;
     z-index: 11;
 }
 
@@ -170,34 +172,17 @@ button:hover::before {
 
 .settings-container {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0.5rem;
-    margin: 1.25rem 0;
-    box-sizing: border-box;
-    z-index: 9;
-    border: 1px solid white;
-    border-radius: 20px;
-    background: #232323;
-}
-
-.settings {
-    display: flex;
     margin: 0;
     padding: 0;
     position: relative;
-    color: white;
+    color: var(--text-color);
 }
 
 .settings-text {
     position: absolute;
     bottom: 150%;
     left: 50%;
-    background-color: rgba(43, 42, 42, 1);
+    background-color: var(--highlight-color);
     text-align: center;
     white-space: nowrap;
     padding: 8px;
@@ -209,7 +194,7 @@ button:hover::before {
     transition: opacity 0.3s ease;
 }
 
-.settings:hover .settings-text {
+.settings-container:hover .settings-text {
     opacity: 1;
 }
 
@@ -217,8 +202,11 @@ button:hover::before {
     width: 25px;
     height: 25px;
     vertical-align: middle;
+    padding: 0.5rem;
+    margin: -0.5rem;
     cursor: pointer;
     pointer-events: auto;
+    user-select: none;
     filter: invert(var(--img-invert));
     transition: transform 0.2s;
 }
@@ -569,8 +557,7 @@ button:hover::before {
     position: absolute;
     top: 150%;
     left: 50%;
-    /* background-color: rgba(43, 42, 42, 1); */
-    background-color: var(--bg-color);
+    background-color: var(--highlight-color);
     text-align: center;
     white-space: nowrap;
     padding: 8px;
@@ -639,8 +626,8 @@ button:hover::before {
     filter: brightness(30%) sepia(1) hue-rotate(0deg) saturate(0%) grayscale(100%) invert(20%);
 }
 
-#logo.open {
-    visibility: visible;
+#logo.hide {
+    visibility: hidden;
 }
 
 #menuOverlay {
@@ -660,6 +647,35 @@ button:hover::before {
     display: none;
 }
 
+#settings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem;
+    margin: 1.25rem 0;
+    box-sizing: border-box;
+    z-index: 11;
+    border: 1px solid var(--text-color);
+    border-radius: 20px;
+    background: var(--bg-color);
+}
+
+#settings.hide{
+    display: none;
+}
+
+#themeSettings {
+    display: none;
+    margin: 0 0.5rem 0 0;
+    padding: 0 0.5rem 0 0;
+    border-right: 1px solid var(--text-color);
+    gap: 0.5rem 1rem;
+}
+
 #settingsBtn {
     transition: transform 1s ease;
 }
@@ -668,11 +684,19 @@ button:hover::before {
     transform: rotate(180deg);
 }
 
+#lightBtn {
+    transition: transform 1s ease;
+}
+
+#lightBtn.rotate {
+    transform: rotate(180deg);
+}
+
 #themeSettings {
     display: none;
     margin: 0 0.5rem 0 0;
     padding: 0 0.5rem 0 0;
-    border-right: 1px solid white;
+    border-right: 1px solid var(--text-color);
     gap: 0.5rem 1rem;
 }
 
