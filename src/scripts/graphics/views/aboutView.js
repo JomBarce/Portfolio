@@ -71,7 +71,8 @@ export default class AboutView extends ViewBase {
             uRows: { value: rows },
             uAsciiLength: { value: 90 },
             uPalette: { value: paletteRGB },
-            uTime: { value: 0.0 }
+            uTime: { value: 0.0 },
+            uIsLight: { value: this.checkIsLight() ? 1.0 : 0.0 }
         };
 
         const material = new THREE.ShaderMaterial({
@@ -80,7 +81,7 @@ export default class AboutView extends ViewBase {
             uniforms: this.uniforms,
             transparent: true,
             depthTest: true,
-            depthWrite: true,
+            depthWrite: false,
         });
         
         this.instancedMesh = new THREE.InstancedMesh(geometry, material, instances);
@@ -121,7 +122,6 @@ export default class AboutView extends ViewBase {
         canvas.width = length * 64;
         canvas.height = 64;
 
-        ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 40px Menlo';
@@ -160,8 +160,8 @@ export default class AboutView extends ViewBase {
 
         const detailsSection = document.getElementById('aboutDetails');
         const contentDiv = document.getElementById('pageContent');
-        const hideButton = document.getElementById('hideBtn');
-        const viewButton = document.getElementById('viewBtn');
+        const settingsContent = document.getElementById('themeSettings');
+        const settingsButton = document.getElementById('settingsBtn');
         const iconsGrid = document.querySelectorAll('.icons-grid');
         const expDetails = document.querySelectorAll('.experience-details');
         const emailTooltip = this.emailButton.querySelector('.tooltip-text');
@@ -195,18 +195,19 @@ export default class AboutView extends ViewBase {
                 contentDiv.className = 'container';
                 CameraManager.moveTo(new THREE.Vector3(0, 0, -2), 2.0, 'power4.out');
             }
-            hideButton.style.display = 'none';
-            viewButton.style.display = 'none';
-            this.closeButton.style.display = 'block';
+            if (settingsContent.classList.contains('open')) {
+                settingsContent.classList.remove('open');
+            }
+            settingsButton.classList.add('hide');
+            this.closeButton.classList.remove('hide');
         };
 
         this._handlers.closeClick = () => {
             this.introSection.style.display = 'flex';
             detailsSection.classList.remove('active');
             contentDiv.className = 'abs-bottom';
-            hideButton.style.display = 'block';
-            viewButton.style.display = 'none';
-            this.closeButton.style.display = 'none';
+            settingsButton.classList.remove('hide');
+            this.closeButton.classList.add('hide');
             this.handleResize();
         };
 
@@ -283,6 +284,14 @@ export default class AboutView extends ViewBase {
 
         showGrid(currentGrid);
         showExp(currentExp);
+    }
+
+    refreshTheme() {
+        super.refreshTheme();
+        
+        if (this.uniforms && this.uniforms.uIsLight) {
+            this.uniforms.uIsLight.value = this.checkIsLight() ? 1.0 : 0.0;
+        }
     }
 
     handleResize() {

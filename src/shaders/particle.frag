@@ -1,6 +1,7 @@
 uniform sampler2D uTexture;
 uniform float uColumns;
 uniform float uRows;
+uniform float uIsLight;
 
 varying vec2 vTextCoords;
 
@@ -28,7 +29,13 @@ void main() {
 
     // Grayscale conversion
     float gray = dot(textureColor.rgb, vec3(0.299, 0.587, 0.114));
-    vec4 grayColor = vec4(vec3(gray), textureColor.a);
+
+    // Smooth circle edge
+    float edgeAlpha = 1.0 - smoothstep(0.42, 0.5, dist);
+
+    // Light and dark mode color
+    float finalGray = uIsLight > 0.5 ? (1.0 - gray) * 0.85 : gray;
+    vec4 grayColor = vec4(vec3(finalGray), textureColor.a * edgeAlpha);
 
     gl_FragColor = grayColor;
 }

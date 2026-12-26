@@ -74,7 +74,8 @@ export default class HomeView extends ViewBase {
             uColumns: { value: columns },
             uRows: { value: rows },
             uTime: { value: 0.0 },
-            uAnimationType: { value: rangeRandomFloor(0, 7) }
+            uAnimationType: { value: rangeRandomFloor(0, 7) },
+            uIsLight: { value: this.checkIsLight() ? 1.0 : 0.0 }
         };
 
         const material = new THREE.ShaderMaterial({
@@ -150,6 +151,14 @@ export default class HomeView extends ViewBase {
             subtitleName.textContent = nextSubtitle;
             titleName.classList.remove('fade-out');
         }, 1000);
+    }
+
+    refreshTheme() {
+        super.refreshTheme();
+        
+        if (this.uniforms && this.uniforms.uIsLight) {
+            this.uniforms.uIsLight.value = this.checkIsLight() ? 1.0 : 0.0;
+        }
     }
 
     addListeners() {
